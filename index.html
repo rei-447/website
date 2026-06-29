@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>rei</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    body {
+      font-family: 'JetBrains Mono', 'Courier New', monospace;
+      background-image: url('bg/bg.png');
+      background-size: cover;
+      background-position: center top;
+      min-height: 100vh;
+      position: relative;
+    }
+
+    /* Left gradient — blush rose pulled from the bg's pinkish stone tones */
+    body::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to right,
+        rgba(242, 208, 218, 0.90) 0%,
+        rgba(242, 208, 218, 0.68) 22%,
+        rgba(242, 208, 218, 0.28) 50%,
+        transparent 70%
+      );
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    nav {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      padding: 1.8rem 3.5rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+    }
+
+    .nav-links button {
+      background: rgba(255, 255, 255, 0.72);
+      border: 2px solid #2a1020;
+      cursor: pointer;
+      color: #2a1020;
+      font-family: inherit;
+      font-size: 0.85rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      padding: 0.55rem 1.4rem;
+      position: relative;
+      box-shadow: 5px 5px 0 #c47a9a;
+      transition: background 0.25s, color 0.25s, border-color 0.25s, box-shadow 0.25s;
+    }
+
+    .nav-links button:hover,
+    .nav-links button.active {
+      background: rgba(255, 240, 243, 0.82);
+      color: #b8607a;
+      border-color: #b8607a;
+      box-shadow: 7px 7px 0 #c47a9a;
+    }
+
+    .hero {
+      position: relative;
+      z-index: 2;
+      height: calc(100vh - 5rem);
+      display: flex;
+      align-items: center;
+      padding-left: 7rem;
+    }
+
+    .content-panel {
+      max-width: 340px;
+    }
+
+    .view {
+      display: none;
+    }
+
+    .view.active {
+      display: block;
+      animation: fadeUp 0.35s ease;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .gitlab-wrapper {
+      position: relative;
+      display: inline-block;
+      left: 2.5rem;
+      bottom: 2.5rem;
+    }
+
+    .gitlab-wrapper::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: #c47a9a;
+      transform: translate(7px, 7px);
+      z-index: 0;
+      transition: transform 0.25s ease;
+    }
+
+    .gitlab-wrapper:hover::after {
+      transform: translate(10px, 10px);
+    }
+
+    .gitlab-btn {
+      display: flex;
+      align-items: center;
+      gap: 1.1rem;
+      padding: 1.1rem 1.6rem;
+      border: 2px solid #2a1020;
+      background: rgba(255, 255, 255, 0.72);
+      color: #2a1020;
+      text-decoration: none;
+      font-family: inherit;
+      font-size: 0.95rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      min-width: 280px;
+      position: relative;
+      z-index: 1;
+      transition: background 0.25s, color 0.25s, border-color 0.25s;
+    }
+
+    .gitlab-btn:hover {
+      background: rgba(255, 240, 243, 0.82);
+      border-color: #b8607a;
+      color: #b8607a;
+    }
+
+    .gitlab-btn:hover .gitlab-icon {
+      color: #b8607a;
+    }
+
+    .gitlab-icon {
+      font-size: 1.4rem;
+      color: #9b4dca;
+      transition: color 0.25s;
+    }
+
+    .gitlab-arrow {
+      margin-left: auto;
+      font-size: 1rem;
+    }
+
+    .about-box {
+      position: relative;
+      display: inline-block;
+      min-width: 340px;
+    }
+
+    .about-box::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: #c47a9a;
+      transform: translate(7px, 7px);
+      z-index: 0;
+    }
+
+    .about-inner {
+      position: relative;
+      z-index: 1;
+      padding: 1.8rem 2.2rem;
+      border: 2px solid #2a1020;
+      background: rgba(255, 255, 255, 0.72);
+    }
+
+    .about-heading {
+      color: #2e1520;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+
+    .about-heading + * {
+      margin-bottom: 1.1rem;
+    }
+
+    .about-text {
+      color: #2e1520;
+      font-size: 0.76rem;
+      line-height: 1.9;
+      letter-spacing: 0.03em;
+    }
+
+    .about-list {
+      color: #2e1520;
+      font-size: 0.76rem;
+      line-height: 1.9;
+      letter-spacing: 0.03em;
+      list-style: none;
+      padding: 0;
+    }
+
+    .about-list li::before {
+      content: '— ';
+      color: #b8607a;
+    }
+
+    .contact-wrapper {
+      position: relative;
+      display: inline-block;
+    }
+
+    .contact-wrapper::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: #c47a9a;
+      transform: translate(7px, 7px);
+      z-index: 0;
+      transition: transform 0.25s ease;
+    }
+
+    .contact-wrapper:hover::after {
+      transform: translate(10px, 10px);
+    }
+
+    .contact-link {
+      display: flex;
+      align-items: center;
+      gap: 1.1rem;
+      padding: 1.1rem 1.6rem;
+      border: 2px solid #2a1020;
+      background: rgba(255, 255, 255, 0.72);
+      color: #2a1020;
+      text-decoration: none;
+      font-family: inherit;
+      font-size: 0.95rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      min-width: 280px;
+      position: relative;
+      z-index: 1;
+      transition: background 0.25s, color 0.25s, border-color 0.25s;
+    }
+
+    .contact-link:hover {
+      background: rgba(255, 240, 243, 0.82);
+      border-color: #b8607a;
+      color: #b8607a;
+    }
+
+    .contact-link:hover .contact-icon {
+      color: #b8607a;
+    }
+
+    .contact-icon {
+      font-size: 1.2rem;
+      color: #9b4dca;
+      transition: color 0.25s;
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-links">
+      <button onclick="goHome()">home</button>
+      <button id="btn-about" onclick="toggle('about')">about</button>
+      <button id="btn-contact" onclick="toggle('contact')">contact</button>
+    </div>
+  </nav>
+
+  <main class="hero">
+    <div class="content-panel">
+
+      <div id="view-default" class="view active">
+        <div class="gitlab-wrapper">
+          <a href="https://git.zoltraak.org" class="gitlab-btn" target="_blank" rel="noopener noreferrer">
+            <i class="fa-brands fa-gitlab gitlab-icon"></i>
+            <span>GITLAB</span>
+            <span class="gitlab-arrow">→</span>
+          </a>
+        </div>
+      </div>
+
+      <div id="view-about" class="view">
+        <div class="about-box">
+          <div class="about-inner">
+            <h3 class="about-heading">About me</h3>
+            <p class="about-text">I enjoy the act of learning, in doing so I try to apply that knowledge to problem solving, creating and understanding.</p>
+            <h3 class="about-heading">Areas of interest</h3>
+            <ul class="about-list">
+              <li>Mathematics</li>
+              <li>Linux</li>
+              <li>Software Engineering</li>
+              <li>LLMs</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div id="view-contact" class="view">
+        <div class="contact-wrapper">
+          <a href="mailto:Rishihanda988@gmail.com" class="contact-link">
+            <i class="fa-regular fa-envelope contact-icon"></i>
+            <span>EMAIL ME</span>
+            <span class="gitlab-arrow">→</span>
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <script>
+    let current = 'default';
+
+    function goHome() {
+      document.getElementById('view-' + current).classList.remove('active');
+      document.querySelectorAll('.nav-links button').forEach(b => b.classList.remove('active'));
+      document.getElementById('view-default').classList.add('active');
+      current = 'default';
+    }
+
+    function toggle(name) {
+      document.getElementById('view-' + current).classList.remove('active');
+      document.querySelectorAll('.nav-links button').forEach(b => b.classList.remove('active'));
+
+      document.getElementById('view-' + name).classList.add('active');
+      document.getElementById('btn-' + name).classList.add('active');
+
+      current = name;
+    }
+  </script>
+
+</body>
+</html>
